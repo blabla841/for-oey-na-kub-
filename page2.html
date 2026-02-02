@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Moments 💕</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff6f91;
+      margin-bottom: 30px;
+    }
+
+    /* โซนรูป */
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    /* โพลารอยด์ */
+    .polaroid {
+      background: white;
+      padding: 10px 10px 25px;
+      width: 140px;
+      border-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      transform: rotate(-2deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(2deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* คอม: เมาส์โดน */
+    .polaroid:hover {
+      transform: scale(1.15) rotate(0deg);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+      z-index: 10;
+    }
+
+    /* มือถือ: แตะ */
+    .polaroid.active {
+      transform: scale(1.15) rotate(0deg);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+      z-index: 10;
+    }
+
+    /* ปุ่มกลับ */
+    .back-btn {
+      margin-top: 40px;
+      padding: 12px 30px;
+      font-size: 16px;
+      background: #ffb6c1;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .back-btn:hover {
+      background: #ff91a4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>ช่วงเวลาของเรา 💖</h1>
+
+  <div class="gallery">
+
+    <!-- แถวบน -->
+    <div class="row">
+      <div class="polaroid"><img src="img1.jpg"></div>
+      <div class="polaroid"><img src="img2.jpg"></div>
+      <div class="polaroid"><img src="img3.jpg"></div>
+      <div class="polaroid"><img src="img4.jpg"></div>
+      <div class="polaroid"><img src="img5.jpg"></div>
+    </div>
+
+    <!-- แถวกลาง -->
+    <div class="row">
+      <div class="polaroid"><img src="img6.jpg"></div>
+      <div class="polaroid"><img src="img7.jpg"></div>
+      <div class="polaroid"><img src="img8.jpg"></div>
+    </div>
+
+    <!-- แถวล่าง (พีระมิด) -->
+    <div class="row">
+      <div class="polaroid"><img src="img9.jpg"></div>
+      <div class="polaroid"><img src="img10.jpg"></div>
+    </div>
+
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">
+    ⬅ กลับหน้าแรก
+  </button>
+
+  <!-- JS สำหรับมือถือ -->
+  <script>
+    const photos = document.querySelectorAll('.polaroid');
+
+    photos.forEach(photo => {
+      photo.addEventListener('click', () => {
+        if (photo.classList.contains('active')) {
+          photo.classList.remove('active');
+        } else {
+          photos.forEach(p => p.classList.remove('active'));
+          photo.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

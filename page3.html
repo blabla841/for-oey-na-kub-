@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💌</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #fff7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: #ff6f91;
+      margin-bottom: 25px;
+    }
+
+    /* ===== ซองจดหมาย (ใหญ่ขึ้น) ===== */
+    .envelope {
+      width: 600px;
+      height: 500px;
+      background: #ffd1dc;
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    }
+
+    /* ฝาซอง */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffb6c1;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+      border-radius: 10px;
+    }
+
+    /* ===== จดหมายด้านใน ===== */
+    .letter {
+      position: absolute;
+      bottom: 15px;
+      left: 15px;
+      width: 560px;
+      height: 450px;
+      background: white;
+      border-radius: 8px;
+      padding: 18px;
+      box-sizing: border-box;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.6s ease;
+      z-index: 1;
+      overflow-y: auto;
+    }
+
+    .letter p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ===== ตอนเปิดซอง ===== */
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
+      transform: translateY(-25px);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    /* ปุ่มกลับ */
+    .back-btn {
+      margin-top: 35px;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #ffb6c1;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .back-btn:hover {
+      background: #ff91a4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>จดหมายถึงเธอ 💕</h1>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+
+    <div class="letter">
+      <p>
+        ถึงเธอ 💖<br><br>
+        ข้อความตรงนี้กูเขียนถึงมึงจริงๆ<br>
+        ขอบคุณทุกช่วงเวลาที่เราอยู่ด้วยกัน  
+        ไม่ว่าจะสุขหรือเหนื่อย  
+        มึงยังอยู่ข้างกูเสมอ<br><br>
+        กูดีใจนะที่มีมึง  
+        และหวังว่าเราจะมีโมเมนต์น่ารักๆ  
+        แบบนี้ไปอีกนานเลย 🥹❤️
+      </p>
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="window.location.href='index.html'">
+    ⬅ กลับหน้าแรก
+  </button>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
